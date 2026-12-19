@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দাওয়াতে ইসলামী | পূর্ণাঙ্গ অ্যাডমিন প্যানেল</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#073f32; --emerald:#16866a; --gold:#c49a45; --bg:#f4f6f4; --card:#fff; --border:#dce4de; --ink:#172a24; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Hind Siliguri",sans-serif; background:var(--bg); color:var(--ink); }
+  .hidden { display:none !important; }
+  .login-wrap { min-height:100vh; display:grid; place-items:center; padding:20px; }
+  .login-box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:28px; width:min(440px,100%); box-shadow:0 15px 40px rgba(0,0,0,.06); }
+  label { display:block; font-size:13px; font-weight:700; margin:10px 0 4px; color:#274037; }
+  input, textarea, select { width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:10px; font:inherit; background:#fff; }
+  textarea { min-height:80px; resize:vertical; }
+  .btn { background:var(--green); color:#fff; border:0; padding:10px 15px; border-radius:10px; font:inherit; font-weight:700; cursor:pointer; }
+  .btn:hover { background:var(--emerald); }
+  .btn-gold { background:var(--gold); color:#17251d; }
+  .btn-danger { background:#c0392b; color:#fff; padding:6px 11px; font-size:12px; }
+  .topbar { background:var(--green); color:#fff; padding:13px 18px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:30; flex-wrap:wrap; gap:10px; }
+  .topbar h1 { margin:0; font-size:18px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .container { max-width:1120px; margin:20px auto; padding:0 14px 70px; }
+  .tabs { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+  .tab { background:var(--card); border:1px solid var(--border); padding:8px 13px; border-radius:10px; cursor:pointer; font-weight:700; font-size:13px; }
+  .tab.active { background:var(--green); color:#fff; border-color:var(--green); }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:16px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+  .color-row { display:flex; align-items:center; gap:8px; }
+  .color-row input[type="color"] { width:52px; height:40px; padding:2px; cursor:pointer; }
+  .palette-line { display:flex; flex-wrap:wrap; gap:8px; padding:10px; background:#f7f9f8; border:1px solid var(--border); border-radius:12px; margin-bottom:14px; align-items:center; }
+  .swatch { width:30px; height:30px; border-radius:8px; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5cf; cursor:pointer; }
+  .item-card { border:1px solid var(--border); border-radius:12px; padding:13px; margin-bottom:10px; background:#fafbfa; }
+  .item-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; color:var(--green); }
+  .toggle-row { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:#fafbfa; }
+  .toggle-row input { width:auto; }
+  .status { position:fixed; bottom:18px; right:18px; background:var(--green); color:#fff; padding:11px 18px; border-radius:12px; font-weight:700; z-index:60; }
+@media(max-width:600px){.login-box{padding:20px}.topbar{align-items:stretch}.actions{width:100%}.actions .btn{flex:1;font-size:13px}.container{margin:12px auto}.panel{padding:14px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tab{white-space:nowrap}}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <h2 style="margin:0 0 6px;color:var(--green)">গিটহাব সংযোগ ও অ্যাডমিন প্রবেশ</h2>
+    <p style="font-size:13px;color:#555;margin:0 0 10px">রিপোজিটরি: <b>dawateislami-information/Dawate-Islami</b> (main)</p><p style="font-size:13px;color:#666">আপনার গিটহাব Fine-grained Token এখানে দিন। নিরাপত্তার জন্য টোকেনটি এই প্যানেলে স্থায়ীভাবে সংরক্ষণ করা হয় না।</p>
+    <label>গিটহাব ব্যবহারকারীর নাম</label><input id="ghUser" value="dawateislami-information">
+    <label>রিপোজিটরির নাম</label><input id="ghRepo" value="Dawate-Islami">
+    <label>ব্রাঞ্চ</label><input id="ghব্রাঞ্চ" value="main">
+    <label>গিটহাব টোকেন (Contents: Read & Write অনুমতি)</label><input type="password" id="ghToken" placeholder="github_pat_...">
+    <p id="loginError" style="color:#c0392b;font-size:13px"></p>
+    <button class="btn" id="loginBtn" style="width:100%;margin-top:6px">সংযোগ করুন ও প্রবেশ করুন</button>
+  </div>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="topbar">
+    <h1>ওয়েবসাইট পরিচালনা প্যানেল</h1>
+    <div class="actions">
+      <button class="btn" id="exportBtn" type="button">ব্যাকআপ ডাউনলোড</button><button class="btn" id="importBtn" type="button">ব্যাকআপ থেকে ফিরিয়ে আনুন</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn btn-gold" id="saveBtn">পরিবর্তন সংরক্ষণ ও প্রকাশ</button>
+      <a class="btn" style="background:#0d6b50;text-decoration:none" href="./index.html" target="_blank">ওয়েবসাইট দেখুন</a>
+      <button class="btn btn-danger" id="logoutBtn">বের হয়ে যান</button>
+    </div>
+  </div>
+
+  <div class="container"><div class="panel" style="padding:13px 16px"><b>ব্যবহারের নিয়ম:</b> প্রয়োজনীয় তথ্য বা ডিজাইন পরিবর্তন করুন, চাইলে আগে ব্যাকআপ নিন, তারপর “পরিবর্তন সংরক্ষণ ও প্রকাশ” চাপুন। পরিবর্তন গিটহাব-এর <code>data.json</code> ফাইলে লেখা হবে।</div>
+    <div class="tabs">
+      <button class="tab active" data-tab="t-style">রং ও ফন্ট</button>
+      <button class="tab" data-tab="t-sections">বিভাগ দেখান/লুকান</button>
+      <button class="tab" data-tab="t-hero">হেডার ও প্রধান অংশ</button>
+      <button class="tab" data-tab="t-about">পরিচিতি ও প্রতিষ্ঠাতা</button>
+      <button class="tab" data-tab="t-history">ইতিহাসের সময়রেখা</button>
+      <button class="tab" data-tab="t-aims">লক্ষ্য ও উদ্দেশ্য</button>
+      <button class="tab" data-tab="t-activities">কার্যক্রম</button>
+      <button class="tab" data-tab="t-education">শিক্ষা কার্যক্রম</button>
+      <button class="tab" data-tab="t-departments">বিভাগসমূহ</button>
+      <button class="tab" data-tab="t-welfare">সেবামূলক কাজ</button>
+      <button class="tab" data-tab="t-intl">আন্তর্জাতিক কার্যক্রম</button>
+      <button class="tab" data-tab="t-gallery">গ্যালারি</button>
+      <button class="tab" data-tab="t-footer">ফুটার</button>
+    </div>
+
+    <div id="t-style" class="panel tab-content">
+      <h3>রঙের তালিকা (কোন রঙ পরিবর্তন করবেন তা নির্বাচন করুন)</h3>
+      <div class="palette-line" id="paletteLine">
+        <span style="font-size:13px;font-weight:700">নির্বাচিত রং:</span>
+        <select id="colorTarget" style="width:auto">
+          <option value="green">মূল সবুজ (--green)</option>
+          <option value="green2">দ্বিতীয় সবুজ (--green2)</option>
+          <option value="emerald">এমেরাল্ড (--emerald)</option>
+          <option value="gold">সোনালি (--gold)</option>
+          <option value="cream">পৃষ্ঠার পটভূমি (--cream)</option>
+          <option value="paper">কার্ডের পটভূমি (--paper)</option>
+          <option value="ink">লেখার রং (--ink)</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div><label>মূল সবুজ</label><div class="color-row"><input type="color" id="c-green"><input id="t-green"></div></div>
+        <div><label>দ্বিতীয় সবুজ</label><div class="color-row"><input type="color" id="c-green2"><input id="t-green2"></div></div>
+        <div><label>এমেরাল্ড</label><div class="color-row"><input type="color" id="c-emerald"><input id="t-emerald"></div></div>
+        <div><label>সোনালি</label><div class="color-row"><input type="color" id="c-gold"><input id="t-gold"></div></div>
+        <div><label>পৃষ্ঠার পটভূমি</label><div class="color-row"><input type="color" id="c-cream"><input id="t-cream"></div></div>
+        <div><label>কার্ডের পটভূমি</label><div class="color-row"><input type="color" id="c-paper"><input id="t-paper"></div></div>
+        <div><label>লেখার রং</label><div class="color-row"><input type="color" id="c-ink"><input id="t-ink"></div></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px">
+        <div><label>প্রধান অংশের পটভূমি (রং বা CSS গ্রেডিয়েন্ট)</label><input id="f-heroBg"></div>
+        <div><label>উপরের সরু বারের পটভূমি</label><input id="f-toplineBg"></div>
+        <div><label>ফুটার Background</label><input id="f-footerBg"></div>
+        <div><label>কার্ডের কোণ গোল করার মাত্রা (px)</label><input type="number" id="f-radius" min="0" max="48"></div>
+      </div>
+      <h3 style="margin-top:18px">বাংলা ফন্ট ও লেখার আকার</h3>
+      <div class="grid-2">
+        <div>
+          <label>বাংলা ফন্ট</label>
+          <select id="f-fontFamily">
+            <option value="Noto Sans Bengali">নোটো স্যান্স বাংলা (আধুনিক)</option>
+            <option value="Hind Siliguri">হিন্দ শিলিগুড়ি (ডিফল্ট)</option>
+            <option value="Tiro Bangla">তিরো বাংলা</option>
+            <option value="Galada">গলদা</option>
+            <option value="Atma">আত্মা</option>
+            <option value="Mina">মীনা</option>
+          </select>
+        </div>
+        <div><label>মূল লেখার আকার (px)</label><input type="number" id="f-fontSize" min="14" max="24"></div>
+      </div>
+      <div class="toggle-row" style="margin-top:12px"><span>ওয়েবসাইটে ডিফল্টভাবে ডার্ক মোড চালু রাখুন</span><input type="checkbox" id="f-defaultDark"></div>
+    </div>
+
+    <div id="t-sections" class="panel tab-content hidden">
+      <h3>ওয়েবসাইটের বিভাগ দেখানো বা লুকানো</h3>
+      <div class="grid-3" id="sectionsBox"></div>
+    </div>
+
+    <div id="t-hero" class="panel tab-content hidden">
+      <h3>হেডার ও প্রধান অংশ</h3>
+      <div class="grid-2">
+        <div><label>ওয়েবসাইটের নাম</label><input id="f-siteTitle"></div>
+        <div><label>নামের নিচের পরিচয়</label><input id="f-brandSub"></div>
+        <div><label>উপরের বারের বাম পাশ</label><input id="f-toplineLeft"></div>
+        <div><label>উপরের বারের ডান পাশ</label><input id="f-toplineRight"></div>
+        <div><label>প্রধান শিরোনামের ছোট পরিচয়</label><input id="f-heroEyebrow"></div>
+        <div><label>আরবি লেখা</label><input id="f-heroArabic"></div>
+        <div><label>নকশার ভেতরের শিরোনাম</label><input id="f-heroArchTitle"></div>
+        <div><label>নকশার ভেতরের উপশিরোনাম</label><input id="f-heroArchSub"></div>
+      </div>
+      <label>প্রধান শিরোনাম (নতুন লাইনের জন্য Enter চাপুন)</label><textarea id="f-heroTitle"></textarea>
+      <label>প্রধান অংশের বিবরণ</label><textarea id="f-heroDesc"></textarea>
+      <div class="item-head" style="margin-top:12px"><h4>প্রধান অংশের পরিসংখ্যান</h4><button class="btn" id="addStat">+ পরিসংখ্যান যোগ করুন</button></div>
+      <div id="statsList"></div>
+    </div>
+
+    <div id="t-about" class="panel tab-content hidden">
+      <h3>পরিচিতি ও প্রতিষ্ঠাতা</h3>
+      <div class="grid-2">
+        <div><label>পরিচিতির শিরোনাম</label><input id="f-aboutHeading"></div>
+        <div><label>পরিচিতির পাশের বক্সের শিরোনাম</label><input id="f-aboutPanelTitle"></div>
+      </div>
+      <label>পরিচিতির মূল লেখা (ফাঁকা লাইন দিলে নতুন অনুচ্ছেদ হবে)</label><textarea id="f-aboutBody"></textarea>
+      <label>পাশের বক্সের লেখা</label><textarea id="f-aboutPanelText"></textarea>
+      <div class="grid-2">
+        <div><label>প্রতিষ্ঠাতা অংশের শিরোনাম</label><input id="f-founderHeading"></div>
+        <div><label>প্রতিষ্ঠাতার পদবি/পরিচয়</label><input id="f-founderTitle"></div>
+        <div><label>প্রতিষ্ঠাতার নাম</label><input id="f-founderName"></div>
+      </div>
+      <label>প্রতিষ্ঠাতার বিস্তারিত পরিচয়</label><textarea id="f-founderBody"></textarea>
+    </div>
+
+    <div id="t-history" class="panel tab-content hidden">
+      <div class="item-head"><h3>ইতিহাসের ঘটনাবলি</h3><button class="btn" id="addHistory">+ ঘটনা যোগ করুন</button></div>
+      <div id="historyList"></div>
+      <label>ইতিহাস অংশের সতর্কবার্তা</label><input id="f-historyNotice">
+    </div>
+
+    <div id="t-aims" class="panel tab-content hidden">
+      <div class="item-head"><h3>লক্ষ্য ও উদ্দেশ্য কার্ডসমূহ</h3><button class="btn" id="addAim">+ লক্ষ্য যোগ করুন</button></div>
+      <div id="aimsList"></div>
+    </div>
+
+    <div id="t-activities" class="panel tab-content hidden">
+      <div class="item-head"><h3>কার্যক্রম কার্ডসমূহ</h3><button class="btn" id="addActivity">+ কার্যক্রম যোগ করুন</button></div>
+      <div id="activitiesList"></div>
+    </div>
+
+    <div id="t-education" class="panel tab-content hidden">
+      <div class="item-head"><h3>শিক্ষা কার্যক্রম কার্ডসমূহ</h3><button class="btn" id="addEducation">+ শিক্ষা যোগ করুন</button></div>
+      <div id="educationList"></div>
+      <label>শিক্ষা কার্যক্রম Notice</label><input id="f-educationNotice">
+    </div>
+
+    <div id="t-departments" class="panel tab-content hidden">
+      <div class="item-head"><h3>বিভাগসমূহ</h3><button class="btn" id="addDept">+ বিভাগ যোগ করুন</button></div>
+      <div id="departmentsList"></div>
+    </div>
+
+    <div id="t-welfare" class="panel tab-content hidden">
+      <div class="item-head"><h3>সেবামূলক কাজ কার্ডসমূহ</h3><button class="btn" id="addWelfare">+ সেবামূলক কাজ যোগ করুন</button></div>
+      <div id="welfareList"></div>
+    </div>
+
+    <div id="t-intl" class="panel tab-content hidden">
+      <div class="item-head"><h3>আন্তর্জাতিক কার্যক্রম কার্ডসমূহ</h3><button class="btn" id="addIntl">+ বিষয় যোগ করুন</button></div>
+      <div id="intlList"></div>
+      <label>আন্তর্জাতিক কার্যক্রম Notice</label><input id="f-intlNotice">
+    </div>
+
+    <div id="t-gallery" class="panel tab-content hidden">
+      <div class="item-head"><h3>গ্যালারি টাইলসমূহ</h3><button class="btn" id="addGallery">+ টাইল যোগ করুন</button></div>
+      <div id="galleryList"></div>
+    </div>
+
+    <div id="t-footer" class="panel tab-content hidden">
+      <h3>ফুটার</h3>
+      <label>ফুটারের শিরোনাম</label><input id="f-footerTitle">
+      <label>ফুটারের পরিচিতি</label><textarea id="f-footerAbout"></textarea>
+      <label>স্বত্ব/কপিরাইট লেখা</label><input id="f-copyrightText">
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="status hidden">সংরক্ষণ করা হচ্ছে…</div>
+
+<script>
+const FILE_PATH = 'data.json';
+const SWATCHES = ['#073f32','#0d6b50','#16866a','#1b4332','#2d6a4f','#0f4c5c','#1d3557','#5c2c16','#7c2d12','#c49a45','#d4a373','#f7f5ed','#eef5f0','#ffffff','#172a24','#111827'];
+const SECTIONS = [
+  ['about','পরিচিতি'],['history','ইতিহাস'],['founder','প্রতিষ্ঠাতা'],['aims','লক্ষ্য ও উদ্দেশ্য'],
+  ['activities','কার্যক্রম'],['education','শিক্ষা কার্যক্রম'],['departments','বিভাগসমূহ'],
+  ['welfare','সেবামূলক কাজ'],['international','আন্তর্জাতিক কার্যক্রম'],['gallery','গ্যালারি'],['search','অনুসন্ধান']
+];
+const TEXT_FIELDS = [
+  'heroBg','toplineBg','footerBg','radius','fontFamily','fontSize',
+  'siteTitle','brandSub','toplineLeft','toplineRight','heroEyebrow','heroArabic',
+  'heroArchTitle','heroArchSub','heroTitle','heroDesc','aboutHeading','aboutPanelTitle',
+  'aboutBody','aboutPanelText','founderHeading','founderTitle','founderName','founderBody',
+  'historyNotice','educationNotice','intlNotice','footerTitle','footerAbout','copyrightText'
+];
+
+let gh = { user:'dawateislami-information', repo:'Dawate-Islami', branch:'main', token:'' };
+let currentSha = '';
+let state = { colors:{}, sections:{}, heroStats:[], history:[], aims:[], activities:[], education:[], departments:[], welfare:[], international:[], gallery:[] };
+
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.remove('hidden');
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+};
+const toBase64 = (s) => btoa(unescape(encodeURIComponent(s)));
+const fromBase64 = (b) => decodeURIComponent(escape(atob(b.replace(/\n/g,''))));
+
+// Swatch line
+const pLine = document.getElementById('paletteLine');
+SWATCHES.forEach(hex => {
+  const sw = document.createElement('button');
+  sw.type = 'button'; sw.className = 'swatch'; sw.style.background = hex; sw.title = hex;
+  sw.addEventListener('click', () => {
+    const k = document.getElementById('colorTarget').value;
+    state.colors[k] = hex;
+    document.getElementById('c-'+k).value = hex;
+    document.getElementById('t-'+k).value = hex;
+  });
+  pLine.appendChild(sw);
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(p => p.classList.add('hidden'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.remove('hidden');
+  });
+});
+
+// Color inputs
+['green','green2','emerald','gold','cream','paper','ink'].forEach(k => {
+  const c = document.getElementById('c-'+k), t = document.getElementById('t-'+k);
+  c.addEventListener('input', () => { t.value = c.value; state.colors[k] = c.value; });
+  t.addEventListener('input', () => { c.value = t.value; state.colors[k] = t.value; });
+});
+
+// Section toggles
+const secBox = document.getElementById('sectionsBox');
+SECTIONS.forEach(([id, label]) => {
+  const row = document.createElement('label'); row.className = 'toggle-row';
+  const span = document.createElement('span'); span.textContent = label;
+  const chk = document.createElement('input'); chk.type = 'checkbox'; chk.id = 'sec-'+id; chk.checked = true;
+  chk.addEventListener('change', () => { state.sections[id] = chk.checked; });
+  row.append(span, chk); secBox.appendChild(row);
+});
+
+async function loadFromগিটহাব() {
+  const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/${FILE_PATH}?ref=${gh.branch}`;
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json' } });
+  if (!res.ok) throw new Error('তথ্য লোড করা যায়নি (HTTP ' + res.status + ')');
+  const json = await res.json();
+  currentSha = json.sha;
+  state = Object.assign({ colors:{}, sections:{} }, JSON.parse(fromBase64(json.content)));
+  renderAll();
+}
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  gh = {
+    user: document.getElementById('ghUser').value.trim(),
+    repo: document.getElementById('ghRepo').value.trim(),
+    branch: document.getElementById('ghব্রাঞ্চ').value.trim() || 'main',
+    token: document.getElementById('ghToken').value.trim()
+  };
+  if (!gh.token) { document.getElementById('loginError').textContent = 'গিটহাব টোকেন দিতে হবে।'; return; }
+  try {
+    await loadFromগিটহাব();
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    toast('গিটহাবের সঙ্গে সংযোগ হয়েছে।');
+  } catch (e) {
+    document.getElementById('loginError').textContent = e.message;
+  }
+});
+document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+
+function renderList(id, key, fields, defaults) {
+  if (!Array.isArray(state[key])) state[key] = [];
+  const wrap = document.getElementById(id); wrap.textContent = '';
+  state[key].forEach((item, idx) => {
+    const card = document.createElement('div'); card.className = 'item-card';
+    const head = document.createElement('div'); head.className = 'item-head';
+    head.innerHTML = `<span>#${idx+1}</span>`;
+    const del = document.createElement('button'); del.className = 'btn btn-danger'; del.textContent = 'মুছে ফেলুন';
+    del.addEventListener('click', () => { state[key].splice(idx, 1); renderAll(); });
+    head.appendChild(del); card.appendChild(head);
+    fields.forEach(f => {
+      const inp = document.createElement(f === 'desc' ? 'textarea' : 'input');
+      inp.placeholder = f; inp.value = item[f] || ''; inp.style.marginBottom = '7px';
+      inp.addEventListener('input', () => { item[f] = inp.value; });
+      card.appendChild(inp);
+    });
+    wrap.appendChild(card);
+  });
+}
+
+function renderAll() {
+  ['green','green2','emerald','gold','cream','paper','ink'].forEach(k => {
+    const v = (state.colors && state.colors[k]) || '#073f32';
+    document.getElementById('c-'+k).value = v; document.getElementById('t-'+k).value = v;
+  });
+  TEXT_FIELDS.forEach(f => {
+    const el = document.getElementById('f-'+f);
+    if (el && state[f] !== undefined) el.value = state[f];
+  });
+  document.getElementById('f-defaultDark').checked = Boolean(state.defaultDark);
+  SECTIONS.forEach(([id]) => {
+    const el = document.getElementById('sec-'+id);
+    if (el) el.checked = state.sections[id] !== false;
+  });
+  renderList('statsList','heroStats',['value','label']);
+  renderList('historyList','history',['date','title','desc']);
+  renderList('aimsList','aims',['icon','title','desc']);
+  renderList('activitiesList','activities',['icon','title','desc','meta']);
+  renderList('educationList','education',['icon','title','desc','meta']);
+  renderList('departmentsList','departments',['name','sub']);
+  renderList('welfareList','welfare',['icon','title','desc','meta']);
+  renderList('intlList','international',['icon','title','desc']);
+  renderList('galleryList','gallery',['title','bg']);
+}
+
+const bindAdd = (btnId, key, obj) => document.getElementById(btnId).addEventListener('click', () => {
+  if (!Array.isArray(state[key])) state[key] = [];
+  state[key].push(Object.assign({}, obj)); renderAll();
+});
+bindAdd('addStat','heroStats',{value:'',label:''});
+bindAdd('addHistory','history',{date:'',title:'',desc:''});
+bindAdd('addAim','aims',{icon:'✦',title:'',desc:''});
+bindAdd('addActivity','activities',{icon:'✦',title:'',desc:'',meta:''});
+bindAdd('addEducation','education',{icon:'📚',title:'',desc:'',meta:''});
+bindAdd('addDept','departments',{name:'',sub:''});
+bindAdd('addWelfare','welfare',{icon:'♡',title:'',desc:'',meta:''});
+bindAdd('addIntl','international',{icon:'🌍',title:'',desc:''});
+bindAdd('addGallery','gallery',{title:'',bg:'linear-gradient(145deg,#0a503d,#188768)'});
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  TEXT_FIELDS.forEach(f => {
+    const el = document.getElementById('f-'+f);
+    if (el) state[f] = el.value;
+  });
+  state.defaultDark = document.getElementById('f-defaultDark').checked;
+  try {
+    toast('গিটহাবে সংরক্ষণ করা হচ্ছে…');
+    const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/${FILE_PATH}`;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: 'বাংলা অ্যাডমিন প্যানেল থেকে ওয়েবসাইট আপডেট',
+        content: toBase64(JSON.stringify(state, null, 2)),
+        sha: currentSha,
+        branch: gh.branch
+      })
+    });
+    if (!res.ok) throw new Error('সংরক্ষণ করা যায়নি (HTTP ' + res.status + ')');
+    const out = await res.json();
+    currentSha = out.content.sha;
+    toast('পরিবর্তন সংরক্ষিত হয়েছে। গিটহাব Pages-এ প্রকাশ হতে কিছু সময় লাগতে পারে।');
+  } catch (e) {
+    toast('সমস্যা: ' + e.message);
+  }
+});
+
+// বাংলা ফিল্ডের নাম: তালিকার ইনপুটগুলোতেও বাংলা নির্দেশনা দেখানো হয়।
+const FIELD_LABELS = {value:'মান',label:'লেবেল',date:'তারিখ/সময়',title:'শিরোনাম',desc:'বিবরণ',icon:'আইকন/ইমোজি',meta:'অতিরিক্ত তথ্য',name:'নাম',sub:'সংক্ষিপ্ত পরিচয়',bg:'পটভূমির রং বা CSS গ্রেডিয়েন্ট'};
+const oldRenderList = renderList;
+renderList = function(id,key,fields,defaults){
+  if (!Array.isArray(state[key])) state[key]=[];
+  const wrap=document.getElementById(id); wrap.textContent='';
+  state[key].forEach((item,idx)=>{
+    const card=document.createElement('div'); card.className='item-card';
+    const head=document.createElement('div'); head.className='item-head';
+    const count=document.createElement('span'); count.textContent=`ক্রমিক ${idx+1}`;
+    const del=document.createElement('button'); del.className='btn btn-danger'; del.textContent='মুছে ফেলুন';
+    del.addEventListener('click',()=>{if(confirm('এই বিষয়টি মুছে ফেলতে চান?')){state[key].splice(idx,1);renderAll();}});
+    head.append(count,del);card.appendChild(head);
+    fields.forEach(f=>{
+      const inp=document.createElement(f==='desc'?'textarea':'input');
+      inp.placeholder=FIELD_LABELS[f]||f; inp.setAttribute('aria-label',FIELD_LABELS[f]||f); inp.value=item[f]||'';inp.style.marginBottom='7px';
+      inp.addEventListener('input',()=>{item[f]=inp.value;});card.appendChild(inp);
+    });wrap.appendChild(card);
+  });
+};
+// JSON ব্যাকআপ: স্থানীয়ভাবে ডাউনলোড/আমদানি; কোনো সার্ভারে আপলোড হয় না।
+document.getElementById('exportBtn').addEventListener('click',()=>{
+  TEXT_FIELDS.forEach(f=>{const el=document.getElementById('f-'+f);if(el)state[f]=el.value;});state.defaultDark=document.getElementById('f-defaultDark').checked;
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dawate-islami-data-backup.json';a.click();URL.revokeObjectURL(url);toast('ব্যাকআপ ফাইল ডাউনলোড শুরু হয়েছে।');
+});
+document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{const parsed=JSON.parse(await file.text());if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('ভুল JSON ফাইল');
+    if(!confirm('বর্তমান সম্পাদনার জায়গায় ব্যাকআপের তথ্য বসবে। এগোবেন?'))return;
+    state=Object.assign({colors:{},sections:{}},parsed);renderAll();toast('ব্যাকআপ লোড হয়েছে। প্রকাশ করতে সংরক্ষণ বাটন চাপুন।');
+  }catch(err){alert('ব্যাকআপ পড়া যায়নি: '+err.message);}finally{e.target.value='';}
+});
+
+</script>
+</body>
+</html>
