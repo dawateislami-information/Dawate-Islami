@@ -57,6 +57,10 @@
     {
       "title": "মসজিদ ও মারকায",
       "bg": "linear-gradient(145deg,#79643a,#c49a45)"
+    },
+    {
+      "title": "মামুন",
+      "bg": "linear-gradient(145deg,#0a503d,#188768)"
     }
   ]
 }
