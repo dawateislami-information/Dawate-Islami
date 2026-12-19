@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অ্যাডমিন প্যানেল | দাওয়াতে ইসলামী</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green: #073f32; --emerald: #16866a; --gold: #c49a45; --bg: #f4f6f4; --card: #fff; --border: #dce4de; --ink: #172a24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hind Siliguri", sans-serif; background: var(--bg); color: var(--ink); }
+  .hidden { display: none !important; }
+  .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+  .login-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 30px; width: min(440px, 100%); box-shadow: 0 15px 40px rgba(0,0,0,0.06); }
+  .login-box h2 { margin: 0 0 10px; color: var(--green); }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 5px; }
+  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; }
+  textarea { min-height: 85px; resize: vertical; }
+  .btn { background: var(--green); color: #fff; border: 0; padding: 10px 16px; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: var(--emerald); }
+  .btn-gold { background: var(--gold); color: #17251d; }
+  .btn-danger { background: #c0392b; color: #fff; padding: 6px 12px; font-size: 13px; }
+  .topbar { background: var(--green); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; flex-wrap: wrap; gap: 10px; }
+  .topbar h1 { margin: 0; font-size: 19px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .container { max-width: 1050px; margin: 22px auto; padding: 0 16px 60px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab { background: var(--card); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+  .tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .color-row { display: flex; align-items: center; gap: 10px; }
+  .color-row input[type="color"] { width: 52px; height: 42px; padding: 2px; cursor: pointer; }
+  .item-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #fafbfa; }
+  .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: var(--green); }
+  .status { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: #fff; padding: 12px 20px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); font-weight: 600; z-index: 50; }
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <h2>GitHub অ্যাডমিন লগইন</h2>
+    <p style="font-size:13px; color:#555; margin:0 0 12px;">আপনার রিপোজিটরি তথ্য আগে থেকেই বসানো আছে। শুধু আপনার Fine-grained Token দিয়ে লগইন করুন।</p>
+    <label>GitHub Username</label>
+    <input id="ghUser" value="dawateislami-information">
+    <label>Repository Name</label>
+    <input id="ghRepo" value="Dawate-Islami">
+    <label>Branch Name</label>
+    <input id="ghBranch" value="main">
+    <label>GitHub Personal Access Token</label>
+    <input type="password" id="ghToken" placeholder="github_pat_...">
+    <p id="loginError" style="color:#c0392b; font-size:13px;"></p>
+    <button class="btn" id="loginBtn" style="width:100%; margin-top:8px;">কানেক্ট ও লগইন করুন</button>
+  </div>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="topbar">
+    <h1>দাওয়াতে ইসলামী — লাইভ অ্যাডমিন প্যানেল</h1>
+    <div class="actions">
+      <button class="btn btn-gold" id="saveBtn">সব সেভ ও লাইভ করুন</button>
+      <a href="./index.html" target="_blank" class="btn" style="background:#0d6b50; text-decoration:none;">সাইট দেখুন ↗</a>
+      <button class="btn btn-danger" id="logoutBtn">লগআউট</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="tab-colors">রং ও ব্যাকগ্রাউন্ড</button>
+      <button class="tab" data-tab="tab-general">মূল টেক্সট ও হেডার</button>
+      <button class="tab" data-tab="tab-activities">কার্যক্রম (Add/Remove)</button>
+      <button class="tab" data-tab="tab-education">শিক্ষা (Add/Remove)</button>
+      <button class="tab" data-tab="tab-departments">বিভাগ (Add/Remove)</button>
+      <button class="tab" data-tab="tab-gallery">গ্যালারি (Add/Remove)</button>
+    </div>
+
+    <div id="tab-colors" class="panel tab-content">
+      <h3>ওয়েবসাইটের কালার ও ব্যাকগ্রাউন্ড পরিবর্তন</h3>
+      <div class="grid-2">
+        <div><label>মূল সবুজ রং (Primary Green)</label><div class="color-row"><input type="color" id="c-green"><input type="text" id="t-green"></div></div>
+        <div><label>হালকা সবুজ (Secondary Green)</label><div class="color-row"><input type="color" id="c-green2"><input type="text" id="t-green2"></div></div>
+        <div><label>এমেরাল্ড (Accent)</label><div class="color-row"><input type="color" id="c-emerald"><input type="text" id="t-emerald"></div></div>
+        <div><label>গোল্ডেন রং (Gold / Button)</label><div class="color-row"><input type="color" id="c-gold"><input type="text" id="t-gold"></div></div>
+        <div><label>মূল ব্যাকগ্রাউন্ড (Cream)</label><div class="color-row"><input type="color" id="c-cream"><input type="text" id="t-cream"></div></div>
+        <div><label>কার্ড ব্যাকগ্রাউন্ড (Paper)</label><div class="color-row"><input type="color" id="c-paper"><input type="text" id="t-paper"></div></div>
+        <div><label>লেখার রং (Text Ink)</label><div class="color-row"><input type="color" id="c-ink"><input type="text" id="t-ink"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-general" class="panel tab-content hidden">
+      <h3>হেডার, হিরো এবং পরিচিতি সেকশন</h3>
+      <div class="grid-2">
+        <div><label>ওয়েবসাইটের নাম</label><input id="f-siteTitle"></div>
+        <div><label>সাব-টাইটেল</label><input id="f-brandSub"></div>
+      </div>
+      <label>উপরের টপলাইন লেখা</label><input id="f-toplineLeft">
+      <label>হিরো বড় শিরোনাম (নতুন লাইনের জন্য Enter দিন)</label><textarea id="f-heroTitle"></textarea>
+      <label>হিরো বিবরণ</label><textarea id="f-heroDesc"></textarea>
+      <label>হিরো আরবি লেখা</label><input id="f-heroArabic">
+      <label>পরিচিতি শিরোনাম</label><input id="f-aboutHeading">
+      <label>পরিচিতি বিস্তারিত (প্যারাগ্রাফ আলাদা করতে দুইবার Enter দিন)</label><textarea id="f-aboutBody"></textarea>
+      <label>ফুটার পরিচিতি</label><textarea id="f-footerAbout"></textarea>
+    </div>
+
+    <div id="tab-activities" class="panel tab-content hidden">
+      <div class="item-head"><h3>মাদানী কার্যক্রমসমূহ</h3><button class="btn" id="addActivity">+ নতুন কার্যক্রম যোগ করুন</button></div>
+      <div id="activitiesList"></div>
+    </div>
+
+    <div id="tab-education" class="panel tab-content hidden">
+      <div class="item-head"><h3>শিক্ষামূলক কার্যক্রম</h3><button class="btn" id="addEducation">+ নতুন শিক্ষা কার্ড যোগ করুন</button></div>
+      <div id="educationList"></div>
+    </div>
+
+    <div id="tab-departments" class="panel tab-content hidden">
+      <div class="item-head"><h3>সাংগঠনিক বিভাগসমূহ</h3><button class="btn" id="addDept">+ নতুন বিভাগ যোগ করুন</button></div>
+      <div id="departmentsList"></div>
+    </div>
+
+    <div id="tab-gallery" class="panel tab-content hidden">
+      <div class="item-head"><h3>গ্যালারি টাইলস</h3><button class="btn" id="addGallery">+ নতুন গ্যালারি আইটেম যোগ করুন</button></div>
+      <div id="galleryList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="statusToast" class="status hidden">অপেক্ষা করুন...</div>
+
+<script>
+const FILE_PATH = 'data.json';
+let gh = { user: 'dawateislami-information', repo: 'Dawate-Islami', branch: 'main', token: '' };
+let currentSha = '';
+let state = { colors: {}, activities: [], education: [], departments: [], gallery: [] };
+
+const toast = (msg) => {
+  const el = document.getElementById('statusToast');
+  el.textContent = msg; el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 3200);
+};
+
+const toBase64 = (str) => btoa(unescape(encodeURIComponent(str)));
+const fromBase64 = (b64) => decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(p => p.classList.add('hidden'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.remove('hidden');
+  });
+});
+
+['green','green2','emerald','gold','cream','paper','ink'].forEach(k => {
+  const c = document.getElementById('c-'+k), t = document.getElementById('t-'+k);
+  c.addEventListener('input', () => { t.value = c.value; state.colors[k] = c.value; });
+  t.addEventListener('input', () => { c.value = t.value; state.colors[k] = t.value; });
+});
+
+async function loadFromGitHub() {
+  const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/${FILE_PATH}?ref=${gh.branch}`;
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${gh.token}`, Accept: 'application/vnd.github+json' }
+  });
+  if (!res.ok) throw new Error('রিপোজিটরি, data.json ফাইল বা টোকেন সঠিক নয়! (HTTP ' + res.status + ')');
+  const json = await res.json();
+  currentSha = json.sha;
+  state = JSON.parse(fromBase64(json.content));
+  if (!state.colors) state.colors = {};
+  renderAll();
+}
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  gh = {
+    user: document.getElementById('ghUser').value.trim(),
+    repo: document.getElementById('ghRepo').value.trim(),
+    branch: document.getElementById('ghBranch').value.trim() || 'main',
+    token: document.getElementById('ghToken').value.trim()
+  };
+  document.getElementById('loginError').textContent = '';
+  if (!gh.token) {
+    document.getElementById('loginError').textContent = 'অনুগ্রহ করে আপনার GitHub Token দিন।';
+    return;
+  }
+  try {
+    await loadFromGitHub();
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    toast('✅ GitHub-এর সাথে সফলভাবে যুক্ত হয়েছে!');
+  } catch (e) {
+    document.getElementById('loginError').textContent = e.message;
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => location.reload());
+
+function renderAll() {
+  ['green','green2','emerald','gold','cream','paper','ink'].forEach(k => {
+    const val = (state.colors && state.colors[k]) || '#073f32';
+    document.getElementById('c-'+k).value = val;
+    document.getElementById('t-'+k).value = val;
+  });
+  ['siteTitle','brandSub','toplineLeft','heroTitle','heroDesc','heroArabic','aboutHeading','aboutBody','footerAbout'].forEach(f => {
+    document.getElementById('f-'+f).value = state[f] || '';
+  });
+  renderList('activitiesList', state.activities || (state.activities = []), ['icon','title','desc','meta']);
+  renderList('educationList', state.education || (state.education = []), ['icon','title','desc','meta']);
+  renderList('departmentsList', state.departments || (state.departments = []), ['name','sub']);
+  renderList('galleryList', state.gallery || (state.gallery = []), ['title','bg']);
+}
+
+function renderList(id, arr, fields) {
+  const wrap = document.getElementById(id);
+  wrap.textContent = '';
+  arr.forEach((item, idx) => {
+    const card = document.createElement('div'); card.className = 'item-card';
+    const head = document.createElement('div'); head.className = 'item-head';
+    head.innerHTML = `<span>আইটেম #${idx+1}</span>`;
+    const del = document.createElement('button'); del.className = 'btn btn-danger'; del.textContent = 'মুছুন';
+    del.addEventListener('click', () => { arr.splice(idx, 1); renderAll(); });
+    head.appendChild(del); card.appendChild(head);
+
+    fields.forEach(f => {
+      const inp = document.createElement(f === 'desc' ? 'textarea' : 'input');
+      inp.placeholder = f; inp.value = item[f] || ''; inp.style.marginBottom = '8px';
+      inp.addEventListener('input', () => { item[f] = inp.value; });
+      card.appendChild(inp);
+    });
+    wrap.appendChild(card);
+  });
+}
+
+document.getElementById('addActivity').addEventListener('click', () => { state.activities.push({icon:'✦',title:'',desc:'',meta:''}); renderAll(); });
+document.getElementById('addEducation').addEventListener('click', () => { state.education.push({icon:'📚',title:'',desc:'',meta:''}); renderAll(); });
+document.getElementById('addDept').addEventListener('click', () => { state.departments.push({name:'',sub:''}); renderAll(); });
+document.getElementById('addGallery').addEventListener('click', () => { state.gallery.push({title:'',bg:'linear-gradient(145deg,#0a503d,#188768)'}); renderAll(); });
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  ['siteTitle','brandSub','toplineLeft','heroTitle','heroDesc','heroArabic','aboutHeading','aboutBody','footerAbout'].forEach(f => {
+    state[f] = document.getElementById('f-'+f).value;
+  });
+  try {
+    toast('⏳ GitHub-এ সেভ হচ্ছে...');
+    const url = `https://api.github.com/repos/${gh.user}/${gh.repo}/contents/${FILE_PATH}`;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${gh.token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: 'Update site content via Admin Panel',
+        content: toBase64(JSON.stringify(state, null, 2)),
+        sha: currentSha,
+        branch: gh.branch
+      })
+    });
+    if (!res.ok) throw new Error('সেভ ব্যর্থ হয়েছে (HTTP ' + res.status + ')');
+    const result = await res.json();
+    currentSha = result.content.sha;
+    toast('✅ সেভ হয়েছে! ১ মিনিটের মধ্যে লাইভ সাইটে আপডেট দেখাবে।');
+  } catch (e) {
+    toast('❌ ' + e.message);
+  }
+});
+</script>
+</body>
+</html>
