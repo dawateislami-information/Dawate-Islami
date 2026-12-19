@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawateislami-information.github.io/Dawateislami/data.schema.json",
+  "title": "Dawat-e-Islami GitHub-Only CMS Database",
+  "description": "v8 CMS data model. Legacy v7 root collections remain backward-compatible; new extensible structures live under cms.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "site",
+    "theme",
+    "navigation",
+    "pages",
+    "posts",
+    "media",
+    "customLinks",
+    "announcements",
+    "updatedAt",
+    "cms"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 3
+    },
+    "site": {
+      "type": "object"
+    },
+    "theme": {
+      "type": "object"
+    },
+    "navigation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "slug",
+          "status",
+          "blocks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "archived",
+              "scheduled"
+            ]
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "posts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "customLinks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "cms": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "database",
+        "collections",
+        "contentModel",
+        "workflow",
+        "seo",
+        "designSystem",
+        "modules",
+        "revisionPolicy",
+        "security",
+        "integrations"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "database": {
+          "type": "object",
+          "required": [
+            "idStrategy",
+            "contentLocale",
+            "timezone",
+            "migration"
+          ]
+        },
+        "collections": {
+          "type": "object",
+          "properties": {
+            "categories": {
+              "type": "array"
+            },
+            "tags": {
+              "type": "array"
+            },
+            "mediaFolders": {
+              "type": "array"
+            },
+            "books": {
+              "type": "array"
+            },
+            "courses": {
+              "type": "array"
+            },
+            "institutions": {
+              "type": "array"
+            },
+            "videos": {
+              "type": "array"
+            },
+            "audio": {
+              "type": "array"
+            },
+            "events": {
+              "type": "array"
+            },
+            "gallery": {
+              "type": "array"
+            },
+            "branches": {
+              "type": "array"
+            },
+            "news": {
+              "type": "array"
+            },
+            "notices": {
+              "type": "array"
+            },
+            "donationOptions": {
+              "type": "array"
+            },
+            "redirects": {
+              "type": "array"
+            },
+            "reusableComponents": {
+              "type": "array"
+            },
+            "scheduledJobs": {
+              "type": "array"
+            },
+            "forms": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "faqs": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "contentModel": {
+          "type": "object"
+        },
+        "workflow": {
+          "type": "object"
+        },
+        "seo": {
+          "type": "object"
+        },
+        "designSystem": {
+          "type": "object"
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "enabled",
+              "storage"
+            ]
+          }
+        },
+        "revisionPolicy": {
+          "type": "object"
+        },
+        "security": {
+          "type": "object"
+        },
+        "integrations": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
