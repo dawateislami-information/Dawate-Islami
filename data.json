@@ -8,6 +8,7 @@
     "paper": "#ffffff",
     "ink": "#172a24"
   },
+  "sections": {},
   "siteTitle": "দাওয়াতে ইসলামী",
   "brandSub": "কুরআন ও সুন্নাতের দাওয়াত",
   "toplineLeft": "ইলম • আমল • আখলাক • নেকির দাওয়াত",
@@ -62,5 +63,32 @@
       "title": "মামুন",
       "bg": "linear-gradient(145deg,#0a503d,#188768)"
     }
-  ]
+  ],
+  "heroStats": [],
+  "history": [],
+  "aims": [],
+  "welfare": [],
+  "international": [],
+  "heroBg": "",
+  "toplineBg": "",
+  "footerBg": "",
+  "radius": "",
+  "fontFamily": "Hind Siliguri",
+  "fontSize": "",
+  "toplineRight": "",
+  "heroEyebrow": "",
+  "heroArchTitle": "",
+  "heroArchSub": "",
+  "aboutPanelTitle": "",
+  "aboutPanelText": "",
+  "founderHeading": "",
+  "founderTitle": "",
+  "founderName": "",
+  "founderBody": "",
+  "historyNotice": "",
+  "educationNotice": "",
+  "intlNotice": "",
+  "footerTitle": "",
+  "copyrightText": "",
+  "defaultDark": false
 }
