@@ -37,7 +37,7 @@
       "icon": "🎓",
       "title": "জামিয়াতুল মদিনা",
       "desc": "আলিম/আলিমা পর্যায়ের দ্বীনি শিক্ষা কার্যক্রম। প্রথম শাখা ১৯৯৫ সালে নিউ করাচিতে চালুর কথা বলা হয়েছে।",
-      "meta": ""
+      "meta": "https://jamiatulmadinabangladesh.github.io/Jamiatul-madina-bangladesh/"
     }
   ],
   "departments": [
@@ -58,10 +58,6 @@
     {
       "title": "মসজিদ ও মারকায",
       "bg": "linear-gradient(145deg,#79643a,#c49a45)"
-    },
-    {
-      "title": "মামুন",
-      "bg": "linear-gradient(145deg,#0a503d,#188768)"
     }
   ],
   "heroStats": [],
