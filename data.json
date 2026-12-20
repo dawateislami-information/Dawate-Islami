@@ -87,6 +87,14 @@
       "page": "contact",
       "url": "",
       "visible": true
+    },
+    {
+      "id": "menu-1797740566271",
+      "label": "নতুন মেনু",
+      "page": "",
+      "url": "",
+      "visible": true,
+      "parentId": ""
     }
   ],
   "pages": [
@@ -804,7 +812,7 @@
   "media": [],
   "customLinks": [],
   "announcements": [],
-  "updatedAt": "",
+  "updatedAt": "২০/১২/২০২৬, ১০:২৫:১০ AM",
   "cms": {
     "schemaVersion": 1,
     "database": {
@@ -839,7 +847,21 @@
       "redirects": [],
       "reusableComponents": [],
       "scheduledJobs": [],
-      "forms": [],
+      "forms": [
+        {
+          "id": "dawateislami.tottho24.com",
+          "title": "Dawateislami",
+          "fields": [
+            {
+              "label": "নতুন ফিল্ড",
+              "name": "field_1",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "createdAt": "2026-12-20T04:25:00.307Z"
+        }
+      ],
       "faqs": []
     },
     "contentModel": {
@@ -1030,5 +1052,10 @@
         "workflowFiles": []
       }
     }
+  },
+  "postTaxonomy": {
+    "categories": [],
+    "tags": [],
+    "authors": []
   }
 }
